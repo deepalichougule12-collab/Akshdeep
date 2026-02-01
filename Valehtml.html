@@ -1,0 +1,146 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise ❤️</title>
+<style>
+/* General body styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff4e88, #ff8fab);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Center content */
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+}
+
+/* Buttons */
+button {
+  padding: 15px 25px;
+  font-size: 20px;
+  border: none;
+  border-radius: 30px;
+  margin: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#startBtn, #yesBtn {
+  background: white;
+  color: #ff4e88;
+  font-weight: bold;
+}
+
+#noBtn {
+  background: #333;
+  color: white;
+  position: absolute;
+}
+
+/* Love screen */
+#loveScreen {
+  display: none;
+  font-size: 32px;
+}
+
+/* Falling hearts */
+.heart {
+  font-size: 40px;
+  position: fixed;
+  top: -50px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<!-- Start Screen -->
+<div class="center" id="startScreen">
+  <button id="startBtn">Click Here ❤️</button>
+</div>
+
+<!-- Question Screen -->
+<div class="center" id="questionScreen" style="display:none;">
+  <h1>Hey Akshay, will you be my Valentine ❤️</h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<!-- Love Screen -->
+<div class="center" id="loveScreen">
+  <h1>I LOVE YOU ❤️❤️❤️</h1>
+</div>
+
+<script>
+// Elements
+const startBtn = document.getElementById("startBtn");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const startScreen = document.getElementById("startScreen");
+const questionScreen = document.getElementById("questionScreen");
+const loveScreen = document.getElementById("loveScreen");
+const bgMusic = document.getElementById("bgMusic");
+
+// Start button click
+startBtn.addEventListener("click", () => {
+  startScreen.style.display = "none";
+  questionScreen.style.display = "block";   // Show question
+  bgMusic.play();                             // Play music
+  moveNoButton();                             // Make No float
+  createFallingHearts();                      // Start hearts
+});
+
+// Yes button click
+yesBtn.addEventListener("click", () => {
+  questionScreen.style.display = "none";
+  loveScreen.style.display = "block";
+});
+
+// No button floats randomly
+function moveNoButton() {
+  setInterval(() => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }, 500);
+}
+
+// Create falling hearts
+function createFallingHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
